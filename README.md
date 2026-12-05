@@ -38,13 +38,13 @@ app/
     ├── page.tsx                # SSR: prefetch notes list
     ├── Notes.client.tsx        # list, search, pagination, create modal
     ├── NotesPage.module.css
-    ├── NoteDetails.client.tsx  # note details (useParams + useQuery)
-    ├── NoteDetails.module.css
     ├── loading.tsx             # loader for list ↔ details navigation
     ├── error.tsx               # list error
     └── [id]/
-        ├── page.tsx            # SSR: prefetch one note
-        └── error.tsx           # note details error
+        ├── page.tsx                # SSR: prefetch one note
+        ├── NoteDetails.client.tsx  # note details (useParams + useQuery)
+        ├── NoteDetails.module.css
+        └── error.tsx               # note details error
 components/                     # each: Name.tsx + Name.module.css
 ├── Header/                     # navigation
 ├── Footer/                     # developer contacts
