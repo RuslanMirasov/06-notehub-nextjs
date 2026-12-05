@@ -29,20 +29,26 @@ For a Vercel deploy, add the same variable in Project Settings → Environment V
 ```text
 app/
 ├── layout.tsx                  # Header, Footer, TanStackProvider
+├── globals.css                 # global styles
 ├── page.tsx                    # home page
+├── Home.module.css
 ├── loading.tsx                 # loader for all routes
+├── favicon.ico
 └── notes/
     ├── page.tsx                # SSR: prefetch notes list
     ├── Notes.client.tsx        # list, search, pagination, create modal
+    ├── NotesPage.module.css
     ├── NoteDetails.client.tsx  # note details (useParams + useQuery)
+    ├── NoteDetails.module.css
+    ├── loading.tsx             # loader for list ↔ details navigation
     ├── error.tsx               # list error
     └── [id]/
         ├── page.tsx            # SSR: prefetch one note
-        ├── loading.tsx         # loader for note details
         └── error.tsx           # note details error
-components/
-├── Header/, Footer/            # site layout
-├── TanStackProvider/           # QueryClientProvider
+components/                     # each: Name.tsx + Name.module.css
+├── Header/                     # navigation
+├── Footer/                     # developer contacts
+├── TanStackProvider/           # QueryClientProvider (no styles)
 ├── NoteList/                   # notes list, delete mutation
 ├── NoteForm/                   # create form (Formik + Yup), create mutation
 ├── Modal/                      # portal modal
